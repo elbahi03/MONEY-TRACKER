@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS categories (
 
 -- create table transactions :
 CREATE TABLE IF NOT EXISTS transactions(
-    id INT AUTO_INCREMENT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY UNIQUE,
     amount DECIMAL(10, 2) NOT NULL CHECK (amount > 0),
     description VARCHAR(255) NOT NULL,
     type ENUM('income', 'expense') NOT NULL DEFAULT 'income',
