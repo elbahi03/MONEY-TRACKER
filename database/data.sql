@@ -233,5 +233,15 @@ VALUES (
         "2026-05-01",
         5
     );
-    
+
 SELECT * FROM transactions;
+
+-- update un ligne :
+
+SELECT * FROM transactions WHERE id = 17 ;
+
+UPDATE transactions SET type = 'expense' WHERE id = 17 ;
+
+-- delete un ligne :
+
+DELETE FROM transactions WHERE id = 18 ;
