@@ -1,0 +1,32 @@
+services:
+
+  # 📦 Boîte 2 : la base de données MySQL
+  mysql:
+    image: mysql:8.0
+    container_name: sprint4_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: sprint4_db
+      MYSQL_USER: student
+      MYSQL_PASSWORD: student
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database:/docker-entrypoint-initdb.d
+
+  # 📦 Boîte 3 : phpMyAdmin (interface pour voir la base)
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: sprint4_phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: root
+      PMA_PASSWORD: root
+    depends_on:
+      - mysql
+
+volumes:
+  mysql_data:
