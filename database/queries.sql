@@ -6,14 +6,12 @@ SELECT * FROM transactions ;
 --  afficher uniquement les dépenses :
 SELECT *
 FROM transactions
-    INNER JOIN categories on categories.id = transactions.category_id
-WHERE categories.type = 0;
+WHERE type = "income";
 
 --  afficher uniquement les revenus :
 SELECT *
 FROM transactions
-    INNER JOIN categories on categories.id = transactions.category_id
-WHERE categories.type = 1;
+WHERE type = "expense";
 
 -- les transactions dont le montant dépasse 500 DH :
 SELECT * FROM transactions WHERE amount > 500;
