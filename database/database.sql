@@ -9,6 +9,7 @@ USE money_tracker;
 CREATE TABLE IF NOT EXISTS categories (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL UNIQUE,
+    type BOOLEAN DEFAULT 0,
     description VARCHAR(255)
 );
 
