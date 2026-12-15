@@ -3,10 +3,10 @@ services:
   # 📦 Boîte 2 : la base de données MySQL
   mysql:
     image: mysql:8.0
-    container_name: sprint4_mysql
+    container_name: MoneyTracker_mysql
     environment:
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: sprint4_db
+      MYSQL_DATABASE: MoneyTracker
       MYSQL_USER: student
       MYSQL_PASSWORD: student
     ports:
@@ -18,7 +18,7 @@ services:
   # 📦 Boîte 3 : phpMyAdmin (interface pour voir la base)
   phpmyadmin:
     image: phpmyadmin:latest
-    container_name: sprint4_phpmyadmin
+    container_name: MoneyTracker_phpmyadmin
     ports:
       - "8081:80"
     environment:
