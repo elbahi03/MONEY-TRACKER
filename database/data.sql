@@ -1,18 +1,24 @@
 -- INSERER LES INFOS :
 
 --data : categorie : 
-INSERT INTO categories (name, description)
-VALUES ("Alimentation", "Achats alimentaires et courses");
-INSERT INTO categories (name, description)
-VALUES ("Transport", "Déplacements, carburant et taxis");
-INSERT INTO categories (name, description)
-VALUES ("Logement", "Loyer, électricité et eau");
-INSERT INTO categories (name, description)
-VALUES ("Santé", "Médicaments et consultations médicales");
-INSERT INTO categories (name, description)
-VALUES ("Salaire", "Revenus provenant du travail");
-INSERT INTO categories (name, description)
-VALUES ("Loisirs", "Cinéma, restaurants et voyages");
+INSERT INTO categories (name, description, type)
+VALUES ("Alimentation", "Achats alimentaires et courses", 0);
+
+INSERT INTO categories (name, description, type)
+VALUES ("Transport", "Déplacements, carburant et taxis", 0);
+
+INSERT INTO categories (name, description, type)
+VALUES ("Logement", "Loyer, électricité et eau", 0);
+
+INSERT INTO categories (name, description, type)
+VALUES ("Santé", "Médicaments et consultations médicales", 0);
+
+INSERT INTO categories (name, description, type)
+VALUES ("Salaire", "Revenus provenant du travail", 1);
+
+INSERT INTO categories (name, description, type)
+VALUES ("Loisirs", "Cinéma, restaurants et voyages", 0);
+
 SELECT * FROM categories;
 
 -- data : transactions :
@@ -240,7 +246,7 @@ SELECT * FROM transactions;
 
 SELECT * FROM transactions WHERE id = 17 ;
 
-UPDATE transactions SET type = 'expense' WHERE id = 17 ;
+UPDATE transactions SET type = 'income' WHERE id = 17 ;
 
 -- delete un ligne :
 
